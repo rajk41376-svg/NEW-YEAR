@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year, My Love 💖✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Great+Vibes&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Great+Vibes&family=Roboto:wght@300;400;700&display=swap');
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            min-height: 100vh;
+            width: 100vw;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(120,119,198,0.4) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255,119,198,0.4) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(120,219,255,0.3) 0%, transparent 50%),
+                linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background-size: 800px 800px, 800px 800px, 800px 800px;
+            animation: bgShift 20s ease infinite;
+            color: #fff;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        @keyframes bgShift {
+            0%, 100% { background-position: 0% 50%, 0% 50%, 0% 50%; }
+            33% { background-position: 100% 100%, 0% 0%, 50% 50%; }
+            66% { background-position: 50% 0%, 100% 100%, 100% 0%; }
+        }
+        
+        .magic-sparks {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+                radial-gradient(2px 2px at 80px 80px, rgba(255,255,255,0.8), transparent),
+                radial-gradient(1px 1px at 40px 60px, #fff, transparent),
+                radial-gradient(1px 1px at 90px 40px, rgba(255,255,255,0.6), transparent);
+            background-repeat: repeat;
+            background-size: 250px 150px;
+            animation: sparkles 25s linear infinite;
+            z-index: 1;
+            opacity: 0.8;
+        }
+        
+        @keyframes sparkles {
+            from { transform: translateY(0px) rotate(0deg); }
+            to { transform: translateY(-100px) rotate(360deg); }
+        }
+        
+        .overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, 
+                rgba(103, 126, 234, 0.85) 0%,
+                rgba(118, 75, 162, 0.75) 50%,
+                rgba(255, 119, 198, 0.65) 100%);
+            z-index: 2;
+            backdrop-filter: blur(2px);
+            animation: overlayGlow 10s ease-in-out infinite alternate;
+        }
+        
+        @keyframes overlayGlow {
+            0% { opacity: 0.92; filter: brightness(1); }
+            100% { opacity: 0.78; filter: brightness(1.1); }
+        }
+        
+        .particles {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 6;
+        }
+        .heart { 
+            position: absolute; 
+            font-size: clamp(2em, 4.5vw, 3.2em);
+            animation: magicFloat 18s infinite cubic-bezier(0.25,0.1,0.25,1);
+            filter: drop-shadow(0 0 25px rgba(255,255,255,0.9));
+            z-index: 7;
+        }
+        @keyframes magicFloat {
+            0% { transform: translateY(-250px) scale(0.4) rotate(-360deg); opacity: 0; }
+            12% { opacity: 1; transform: scale(1.4) rotate(0deg); }
+            88% { opacity: 1; }
+            100% { transform: translateY(180vh) scale(1.8) rotate(1080deg); opacity: 0; }
+        }
+        
+        .screen {
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            min-height: 100vh; text-align: center; padding: 40px;
+            position: relative; z-index: 10;
+            animation: screenReveal 2.5s cubic-bezier(0.25,0.46,0.45,0.94) forwards;
+        }
+        
+        @keyframes screenReveal {
+            0% { opacity: 0; transform: scale(0.85) translateY(120px); filter: blur(15px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.22);
+            backdrop-filter: blur(50px) saturate(220%) brightness(1.15);
+            padding: 90px 70px;
+            border-radius: 60px;
+            box-shadow: 
+                0 60px 180px rgba(0,0,0,0.7),
+                inset 0 1px 0 rgba(255,255,255,0.7),
+                0 0 100px rgba(255,255,255,0.3);
+            max-width: 700px; width: 100%;
+            border: 4px solid rgba(255,255,255,0.5);
+            position: relative;
+            overflow: hidden;
+            animation: cardPulse 8s ease-in-out infinite;
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.4), transparent);
+            transform: rotate(45deg);
+            animation: shimmerSweep 4s linear infinite;
+        }
+        
+        @keyframes shimmerSweep {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+        
+        @keyframes cardPulse {
+            0%, 100% { 
+                transform: translateY(0) rotateX(0deg); 
+                box-shadow: 0 60px 180px rgba(0,0,0,0.7), 0 0 100px rgba(255,255,255,0.3); 
+            }
+            50% { 
+                transform: translateY(-30px) rotateX(8deg); 
+                box-shadow: 0 90px 240px rgba(0,0,0,0.9), 0 0 150px rgba(255,255,255,0.5); 
+            }
+        }
+        
+        /* 🔥 PERFECT RESPONSIVE SQUARE PHOTO */
+        .photo-fullscreen-container {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            width: 80vmin;
+            height: 80vmin;
+            max-width: 90vw;
+            max-height: 90vh;
+            aspect-ratio: 1/1;
+            z-index: 3;
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.7);
+            transition: all 3s cubic-bezier(0.23, 1, 0.32, 1);
+            border-radius: 40px;
+            overflow: hidden;
+            box-shadow: 0 0 300px rgba(255,255,255,0.8);
+        }
+        
+        .photo-fullscreen-container.active {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1.02);
+            animation: squarePhotoMagic 12s ease-in-out infinite;
+        }
+        
+        @keyframes squarePhotoMagic {
+            0%, 100% { 
+                filter: brightness(0.85) contrast(1.2) saturate(1.3); 
+                box-shadow: 0 0 300px rgba(255,255,255,0.8);
+            }
+            50% { 
+                filter: brightness(1.25) contrast(1.35) saturate(1.5); 
+                box-shadow: 0 0 500px rgba(255,255,255,1);
+            }
+        }
+        
+        .photo-fullscreen {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            border-radius: 40px;
+        }
+        
+        .photo-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            background: 
+                radial-gradient(circle at 25% 25%, rgba(255,255,255,0.5) 0%, transparent 45%),
+                radial-gradient(circle at 75% 75%, rgba(255,255,255,0.4) 0%, transparent 45%),
+                linear-gradient(45deg, rgba(255,255,255,0.15) 0%, rgba(0,0,0,0.45) 100%);
+            z-index: 4;
+            opacity: 0;
+            animation: overlayDream 15s ease-in-out infinite;
+            pointer-events: none;
+        }
+        
+        .photo-overlay.active { opacity: 1; }
+        
+        @keyframes overlayDream {
+            0%, 100% { opacity: 0.88; transform: scale(1); }
+            50% { opacity: 0.72; transform: scale(1.03); }
+        }
+        
+        /* UPLOAD PREVIEW - ALSO PERFECT SQUARE */
+        .photo-square {
+            width: clamp(250px, 35vw, 350px);
+            height: clamp(250px, 35vw, 350px);
+            aspect-ratio: 1/1;
+            margin: 50px auto;
+            border-radius: 40px;
+            overflow: hidden;
+            border: 10px solid rgba(255,255,255,1);
+            box-shadow: 
+                0 50px 120px rgba(255,255,255,0.8),
+                inset 0 0 50px rgba(255,255,255,0.9),
+                0 0 80px rgba(255,255,255,0.6);
+            position: relative;
+            display: none;
+            animation: photoBurst 2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        
+        .photo-square img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+        
+        @keyframes photoBurst {
+            0% { transform: scale(0) rotate(720deg); opacity: 0; box-shadow: 0 0 0 rgba(255,255,255,0); }
+            50% { transform: scale(1.3) rotate(360deg); box-shadow: 0 0 100px rgba(255,255,255,1); }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; box-shadow: 0 50px 120px rgba(255,255,255,0.8), 0 0 80px rgba(255,255,255,0.6); }
+        }
+        
+        .title {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(5.5rem, 17vw, 11rem);
+            background: linear-gradient(135deg, #fff, #f0f8ff, #e6e6fa, #fff);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 35px;
+            text-shadow: 0 0 80px rgba(255,255,255,1);
+            animation: titleDream 7s ease infinite;
+            position: relative;
+            z-index: 11;
+        }
+        
+        @keyframes titleDream {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        .subtitle, .love-message {
+            font-size: clamp(2rem, 5.5vw, 3.2rem);
+            font-family: 'Dancing Script', cursive;
+            font-weight: 800;
+            background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(255,255,255,0.35));
+            backdrop-filter: blur(30px);
+            padding: 35px 60px;
+            border-radius: 60px;
+            border: 3px solid rgba(255,255,255,0.7);
+            margin: 45px 0;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.6), 0 0 60px rgba(255,255,255,0.7);
+            animation: textGlow 6s ease-in-out infinite;
+            position: relative;
+        }
+        
+        @keyframes textGlow {
+            0%, 100% { transform: translateY(0px); box-shadow: 0 40px 100px rgba(0,0,0,0.6), 0 0 60px rgba(255,255,255,0.7); }
+            50% { transform: translateY(-15px); box-shadow: 0 60px 140px rgba(0,0,0,0.8), 0 0 90px rgba(255,255,255,1); }
+        }
+        
+        input[type="text"] {
+            width: 100%; padding: 35px 60px;
+            font-size: clamp(1.8rem, 5vw, 2.4rem);
+            border: 5px solid rgba(255,255,255,0.7);
+            border-radius: 80px;
+            background: rgba(255,255,255,0.3);
+            font-family: 'Dancing Script', cursive;
+            margin-bottom: 45px;
+            transition: all 0.7s cubic-bezier(0.25,0.46,0.45,0.94);
+            text-align: center;
+            color: #fff;
+            backdrop-filter: blur(35px);
+            text-shadow: 0 3px 8px rgba(0,0,0,0.6);
+        }
+        
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #fff;
+            box-shadow: 0 0 80px rgba(255,255,255,1);
+            transform: translateY(-15px) scale(1.07);
+            background: rgba(255,255,255,0.45);
+            animation: inputDream 1.2s ease-out infinite alternate;
+        }
+        
+        @keyframes inputDream {
+            from { box-shadow: 0 0 80px rgba(255,255,255,1); }
+            to { box-shadow: 0 0 120px rgba(255,255,255,1.3); }
+        }
+        
+        .file-label, button {
+            display: inline-block; padding: 35px 70px;
+            background: linear-gradient(135deg, #fff, #f8f8ff, #fff);
+            background-size: 400% 400%;
+            color: #4a4a8c;
+            border-radius: 80px; cursor: pointer;
+            font-size: clamp(1.6rem, 4.5vw, 2.4rem);
+            font-family: 'Dancing Script', cursive;
+            font-weight: 900; margin: 35px;
+            transition: all 0.7s cubic-bezier(0.25,0.46,0.45,0.94);
+            box-shadow: 0 30px 100px rgba(255,255,255,0.6);
+            backdrop-filter: blur(25px);
+            border: 4px solid rgba(255,255,255,0.8);
+            position: relative;
+            overflow: hidden;
+            animation: buttonDream 5s ease-in-out infinite;
+        }
+        
+        @keyframes buttonDream {
+            0%, 100% { box-shadow: 0 30px 100px rgba(255,255,255,0.6); }
+            50% { box-shadow: 0 45px 140px rgba(255,255,255,0.9); }
+        }
+        
+        .file-label:hover, button:hover {
+            transform: translateY(-20px) scale(1.1);
+            box-shadow: 0 60px 160px rgba(255,255,255,1);
+            animation: none;
+            color: #2a2a5c;
+        }
+        
+        .love-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(8rem, 22vw, 14rem);
+            background: linear-gradient(135deg, #fff, #f0f8ff, #e6e6fa, #fff, #f8f8ff);
+            background-size: 500% 500%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 70px 0 50px 0;
+            text-shadow: 0 0 100px rgba(255,255,255,1);
+            animation: loveTitleDream 9s ease infinite;
+        }
+        
+        @keyframes loveTitleDream {
+            0%, 100% { background-position: 0% 50%; }
+            25% { background-position: 100% 0%; }
+            50% { background-position: 100% 100%; }
+            75% { background-position: 0% 100%; }
+        }
+        
+        .name-display {
+            background: linear-gradient(135deg, #fff, #f0f8ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 2.2em;
+            font-weight: 900;
+            text-shadow: 0 0 50px rgba(255,255,255,1);
+        }
+        
+        .quotes-container {
+            max-width: 850px;
+            margin: 50px 0;
+        }
+        .quote {
+            font-size: clamp(1.8rem, 5vw, 2.8rem);
+            line-height: 1.7;
+            font-style: italic;
+            color: #fff;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(80px) scale(0.88);
+            transition: all 1.8s cubic-bezier(0.25,0.46,0.45,0.94);
+            padding: 50px 70px;
+            background: rgba(255,255,255,0.25);
+            border-radius: 45px;
+            border: 4px solid rgba(255,255,255,0.5);
+            backdrop-filter: blur(30px);
+            margin: 30px 0;
+            position: relative;
+            box-shadow: 0 40px 120px rgba(0,0,0,0.7);
+        }
+        .quote::before {
+            content: '✨';
+            position: absolute;
+            left: -70px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 3em;
+            animation: sparkleBeat 2.5s ease-in-out infinite;
+        }
+        
+        @keyframes sparkleBeat {
+            0%, 100% { transform: translateY(-50%) scale(1) rotate(0deg); }
+            50% { transform: translateY(-50%) scale(1.4) rotate(180deg); }
+        }
+        
+        .quote.active {
+            opacity: 1;
+            transform: translateY(0) scale(1.07);
+            box-shadow: 0 55px 160px rgba(0,0,0,0.9), 0 0 100px rgba(255,255,255,1);
+        }
+        
+        .hidden { display: none !important; }
+        
+        @media (max-width: 768px) {
+            .card { padding: 70px 50px; margin: 25px; border-radius: 50px; }
+            .photo-square { width: clamp(220px, 45vw, 280px); height: clamp(220px, 45vw, 280px); }
+            .quote { padding: 40px 50px; font-size: 1.8rem; }
+            .quote::before { left: 25px; font-size: 2.2em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="magic-sparks"></div>
+    <div class="overlay" id="mainOverlay"></div>
+    <div class="particles" id="particles"></div>
+    
+    <!-- 🔥 BOTH PHOTOS NOW PERFECT SQUARES -->
+    <div class="photo-fullscreen-container" id="fullscreenPhotoContainer">
+        <img class="photo-fullscreen" id="fullscreenPhoto" alt="Your Love Photo">
+    </div>
+    <div class="photo-overlay" id="photoOverlay"></div>
+    
+    <!-- NAME ENTRY -->
+    <div id="loginScreen" class="screen">
+        <div class="card">
+            <h1 class="title">Happy New Year 💖✨</h1>
+            <p class="subtitle">Enter your love's name to unlock magical words...</p>
+            <input type="text" id="loveName" placeholder="My Forever Love 💕">
+            <button onclick="goToUpload()">✨ Begin Our Love Journey ✨</button>
+        </div>
+    </div>
+    
+    <!-- PHOTO UPLOAD -->
+    <div id="uploadScreen" class="screen hidden">
+        <div class="card">
+            <h1 class="title">Love Memory 📸💫</h1>
+            <p class="subtitle">Upload your most precious moment</p>
+            
+            <div class="photo-square" id="photoSquare">
+                <img id="photoPreview" alt="Your Love Photo">
+            </div>
+            
+            <input type="file" id="photoInput" accept="image/*">
+            <label for="photoInput" class="file-label">🌹 Choose Love Photo 🌹</label>
+            <button onclick="showLoveMessage()">💖 Reveal My Heart 💖</button>
+            <p style="font-size: clamp(1.3rem, 4vw, 1.5rem); color: rgba(255,255,255,0.97); 
+                margin-top: 35px; font-family: 'Dancing Script'; font-weight: 800;">
+                Pure magic even without photo ✨💫
+            </p>
+        </div>
+    </div>
+    
+    <!-- LOVE EXPERIENCE -->
+    <div id="loveScreen" class="screen hidden">
+        <h1 class="love-title" id="personalTitle">Eternal Love Forever 💍✨</h1>
+        <div class="love-message">
+            My dearest <span class="name-display" id="nameDisplay"></span>,<br><br>
+            "You are my today and all of my tomorrows... forever." 💕✨
+        </div>
+        
+        <div class="quotes-container">
+            <div class="quote active" data-index="0">
+                "I swear I couldn't love you more than I do right now, and yet I know I will tomorrow."
+            </div>
+            <div class="quote" data-index="1">
+                "Home is wherever I'm with you, my heart."
+            </div>
+            <div class="quote" data-index="2">
+                "You make my world brighter and my heart lighter every day."
+            </div>
+            <div class="quote" data-index="3">
+                "Every moment with you feels like the first time I fell in love."
+            </div>
+            <div class="quote" data-index="4">
+                "You are the reason for my smile and the beat in my heart."
+            </div>
+            <div class="quote" data-index="5">
+                "I never want to stop making memories with you, my love."
+            </div>
+            <div class="quote" data-index="6">
+                "Our love is stronger than time, distance, and all the stars."
+            </div>
+            <div class="quote" data-index="7">
+                "In your eyes, I found my home. In your heart, I found my peace."
+            </div>
+        </div>
+        
+        <div class="card" style="max-width: 550px; padding: 45px;">
+            <button onclick="resetApp()">🔄 More Love Magic 🔄</button>
+        </div>
+    </div>
+
+    <script>
+        let uploadedPhoto = null;
+        let currentQuoteIndex = 0;
+        const quotes = document.querySelectorAll('.quote');
+        
+        function createParticles() {
+            const particles = document.getElementById('particles');
+            setInterval(() => {
+                const heart = document.createElement('div');
+                const hearts = ['💖','💕','💗','💝','✨','🌟','🦋','⭐','💫','🎇','🎆','🌹','💎','🔮'];
+                heart.className = 'heart';
+                heart.innerHTML = hearts[Math.floor(Math.random()*14)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (Math.random() * 10 + 14) + 's';
+                heart.style.animationDelay = Math.random() * 4 + 's';
+                heart.style.fontSize = (Math.random() * 1.8 + 1.3) + 'em';
+                particles.appendChild(heart);
+                setTimeout(() => heart.remove(), 24000);
+            }, 500);
+        }
+        
+        document.getElementById('photoInput').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file && file.type.startsWith('image/')) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    uploadedPhoto = e.target.result;
+                    document.getElementById('photoPreview').src = uploadedPhoto;
+                    document.getElementById('fullscreenPhoto').src = uploadedPhoto;
+                    document.getElementById('photoSquare').style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+        
+        function rotateQuotes() {
+            quotes.forEach(q => q.classList.remove('active'));
+            quotes[currentQuoteIndex].classList.add('active');
+            currentQuoteIndex = (currentQuoteIndex + 1) % quotes.length;
+        }
+        
+        function goToUpload() {
+            const name = document.getElementById('loveName').value.trim();
+            if (name || confirm('Continue without a name?')) {
+                document.getElementById('loginScreen').classList.add('hidden');
+                document.getElementById('uploadScreen').classList.remove('hidden');
+            }
+        }
+        
+        function showLoveMessage() {
+            const name = document.getElementById('loveName').value.trim() || 'Soulmate';
+            document.getElementById('nameDisplay').textContent = name;
+            document.getElementById('personalTitle').innerHTML = `Love Forever ${name} 💍✨`;
+            
+            if (uploadedPhoto) {
+                document.getElementById('fullscreenPhotoContainer').classList.add('active');
+                document.getElementById('photoOverlay').classList.add('active');
+            }
+            
+            document.getElementById('uploadScreen').classList.add('hidden');
+            document.getElementById('loveScreen').classList.remove('hidden');
+            
+            setInterval(rotateQuotes, 5000);
+            rotateQuotes();
+        }
+        
+        function resetApp() {
+            document.getElementById('fullscreenPhotoContainer').classList.remove('active');
+            document.getElementById('photoOverlay').classList.remove('active');
+            document.getElementById('loveScreen').classList.add('hidden');
+            document.getElementById('loginScreen').classList.remove('hidden');
+            document.getElementById('loveName').value = '';
+            document.getElementById('photoSquare').style.display = 'none';
+            document.getElementById('photoInput').value = '';
+            uploadedPhoto = null;
+            currentQuoteIndex = 0;
+            document.getElementById('loveName').focus();
+        }
+        
+        document.getElementById('loveName').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') goToUpload();
+        });
+        
+        window.onload = () => {
+            createParticles();
+            document.getElementById('loveName').focus();
+        };
+    </script>
+</body>
+</html>
